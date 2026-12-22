@@ -17,21 +17,11 @@ on:
   schedule:
     - cron: 37 2 * * 1
   workflow_dispatch:
+permissions:
+  contents: read
 jobs:
-  close-issues:
-    runs-on: ubuntu-latest
+  check:
     permissions:
       issues: write
       pull-requests: write
-    steps:
-      - uses: actions/stale@v11
-        with:
-          days-before-stale: 60
-          days-before-close: 7
-          stale-issue-label: stale
-          stale-pr-label: stale
-          stale-issue-message: This issue has been marked 'stale' due to lack of activity. The issue will be closed in another 30 days.
-          close-issue-message: This issue has been closed due to inactivity. If you feel this is in error, please reopen the issue or file a new issue with the relevant details.
-          stale-pr-message: This pr has been marked 'stale' due to lack of recent activity.The issue will be closed in another 30 days.
-          close-pr-message: This pr has been closed due to inactivity. If you feel this is in error, please reopen the issue or file a new issue with the relevant details.
-          repo-token: ${{ secrets.GITHUB_TOKEN }}
+    uses: rkosegi/github-workflows/.github/workflows/stale.yaml@3f94b45bdf0a73674977a47fb1c268edbb276f4b # v0.0.21
