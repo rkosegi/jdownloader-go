@@ -32,6 +32,6 @@ permissions:
 
 jobs:
   ci:
-    uses: rkosegi/github-workflows/.github/workflows/go-ci.yaml@3f94b45bdf0a73674977a47fb1c268edbb276f4b # v0.0.21
+    uses: rkosegi/github-workflows/.github/workflows/go-ci.yaml@836e3ddfd1442b9823e39fc90e4bef80f55507b1 # v0.0.23
     secrets:
       CODECOV_TOKEN: ${{ secrets.CODECOV_TOKEN }}
